@@ -8,14 +8,12 @@ use cosmwasm_std::{
 };
 use sg_std::CosmosMsg;
 
-use crate::msg::QueryMsg;
-
 /// CwTemplateContract is a wrapper around Addr that provides a lot of helpers
 /// for working with this.
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, JsonSchema)]
-pub struct CwTemplateContract(pub Addr);
+pub struct FactoryContract(pub Addr);
 
-impl CwTemplateContract {
+impl FactoryContract {
     pub fn addr(&self) -> Addr {
         self.0.clone()
     }
