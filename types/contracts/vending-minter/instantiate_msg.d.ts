@@ -8,16 +8,19 @@ import { Coin, Timestamp } from "./shared-types";
 export type Decimal = string
 
 export interface InstantiateMsg {
-create_msg: CreateMinterMsgFor_MinterInitMsgExtension
+create_msg: CreateMinterMsgFor_VendingMinterInitMsgExtension
 params: MinterParamsFor_ParamsExtension
 [k: string]: unknown
 }
-export interface CreateMinterMsgFor_MinterInitMsgExtension {
+export interface CreateMinterMsgFor_VendingMinterInitMsgExtension {
 collection_params: CollectionParams
-init_msg: MinterInitMsgExtension
+init_msg: VendingMinterInitMsgExtension
 [k: string]: unknown
 }
 export interface CollectionParams {
+/**
+ * The collection code id
+ */
 code_id: number
 info: CollectionInfoFor_RoyaltyInfoResponse
 name: string
@@ -37,30 +40,26 @@ payment_address: string
 share: Decimal
 [k: string]: unknown
 }
-/**
- * Properties of each specific vending minter
- */
-export interface MinterInitMsgExtension {
+export interface VendingMinterInitMsgExtension {
 base_token_uri: string
+mint_price: Coin
 num_tokens: number
 per_address_limit: number
 start_time: Timestamp
-unit_price: Coin
 whitelist?: (string | null)
 [k: string]: unknown
 }
 
 /**
- * Common params for all minters, updatable by governance
+ * Common params for all minters used for storage
  */
 export interface MinterParamsFor_ParamsExtension {
-airdrop_mint_fee_bps: number
-airdrop_mint_price: Coin
+/**
+ * The minter code id
+ */
 code_id: number
 creation_fee: Coin
 extension: ParamsExtension
-max_per_address_limit: number
-max_token_limit: number
 min_mint_price: Coin
 mint_fee_bps: number
 [k: string]: unknown
@@ -69,6 +68,10 @@ mint_fee_bps: number
  * Parameters common to all vending minters, as determined by governance
  */
 export interface ParamsExtension {
+airdrop_mint_fee_bps: number
+airdrop_mint_price: Coin
+max_per_address_limit: number
+max_token_limit: number
 shuffle_fee: Coin
 [k: string]: unknown
 }

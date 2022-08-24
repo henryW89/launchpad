@@ -18,16 +18,15 @@ params: MinterParamsFor_ParamsExtension
 [k: string]: unknown
 }
 /**
- * Common params for all minters, updatable by governance
+ * Common params for all minters used for storage
  */
 export interface MinterParamsFor_ParamsExtension {
-airdrop_mint_fee_bps: number
-airdrop_mint_price: Coin
+/**
+ * The minter code id
+ */
 code_id: number
 creation_fee: Coin
 extension: ParamsExtension
-max_per_address_limit: number
-max_token_limit: number
 min_mint_price: Coin
 mint_fee_bps: number
 [k: string]: unknown
@@ -41,6 +40,10 @@ denom: string
  * Parameters common to all vending minters, as determined by governance
  */
 export interface ParamsExtension {
+airdrop_mint_fee_bps: number
+airdrop_mint_price: Coin
+max_per_address_limit: number
+max_token_limit: number
 shuffle_fee: Coin
 [k: string]: unknown
 }
