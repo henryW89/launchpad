@@ -4,6 +4,7 @@ export * from "./all_tokens_response";
 export * from "./approval_response";
 export * from "./approvals_response";
 export * from "./contract_info_response";
+export * from "./cw721_query_msg";
 export * from "./instantiate_msg";
 export * from "./minter_response";
 export * from "./nft_info_response";
