@@ -1,15 +1,19 @@
-starsd config node $NODE
-starsd config chain-id $CHAIN_ID
-starsd config output json
+# starsd config node $NODE
+# starsd config chain-id $CHAIN_ID
+# starsd config output json
 
 KEY=$(starsd keys show $ADMIN | jq -r .name)
+FACTORY_CODE_ID=1981
+MINTER_CODE_ID=1982
 
 MSG=$(cat <<EOF
 {
   "params": {
     "code_id": $MINTER_CODE_ID,
+    "allowed_sg721_code_ids": [1979],
+    "frozen": false,
     "creation_fee": {"amount": "5000000000", "denom": "ustars"},
-    "min_mint_price": {"amount": "50000000", "denom": "ustars"},
+    "min_mint_price": {"amount": "0", "denom": "ustars"},
     "mint_fee_bps": 1000,
     "max_trading_offset_secs": 604800,
     "extension": {
