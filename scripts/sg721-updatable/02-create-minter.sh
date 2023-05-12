@@ -1,4 +1,6 @@
 KEY=$(starsd keys show $ADMIN | jq -r .name)
+FACTORY=stars1es4mm9x75xd6j2ew6esj5f5sul3lukyxfeuhu835hdxq2e0qnkuskl2wkz
+SG721_CODE_ID=1979
 
 # init msg
 # VendingMinterInitMsgExtension {
@@ -29,7 +31,7 @@ KEY=$(starsd keys show $ADMIN | jq -r .name)
 # }
 
 # add a few minutes buffer to start time
-TIME=$(date -v+30S +%s)
+TIME=$(date -v+5000S +%s)
 
 MSG=$(cat <<EOF
 {
