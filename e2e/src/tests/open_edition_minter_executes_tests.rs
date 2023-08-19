@@ -75,7 +75,7 @@ fn test_open_edition_exec_functions(chain: &mut Chain) {
     let (minter_addr, _sg721_addr) = (tags[0].value.to_string(), tags[1].value.to_string());
 
     // generate 10 user keys and send them all enough money to each mint 10 tokens (max)
-    let users = gen_users(chain, 10, MINT_PRICE * MAX_TOKENS as u128 * 2u128);
+    let users = gen_users(chain, 10, MINT_PRICE * MAX_TOKENS as u128 * 2u128, None);
 
     // Sleep to ensure we can start minting
     chain
