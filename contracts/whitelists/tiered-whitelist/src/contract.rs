@@ -4,15 +4,19 @@ use crate::admin::{
 use crate::error::ContractError;
 use crate::helpers::validators::map_validate;
 use crate::helpers::{fetch_active_stage, fetch_active_stage_index, validate_stages};
-use crate::msg::{AddMembersMsg, ConfigResponse, ExecuteMsg, HasEndedResponse, HasMemberResponse, HasStartedResponse, InstantiateMsg, IsActiveResponse, MembersResponse, QueryMsg, RemoveMembersMsg, StageResponse, StagesResponse, UpdateStageConfigMsg};
+use crate::msg::{
+    AddMembersMsg, ConfigResponse, ExecuteMsg, HasEndedResponse, HasMemberResponse,
+    HasStartedResponse, InstantiateMsg, IsActiveResponse, MembersResponse, QueryMsg,
+    RemoveMembersMsg, StageResponse, StagesResponse, UpdateStageConfigMsg,
+};
 use crate::state::{AdminList, Config, Stage, ADMIN_LIST, CONFIG, WHITELIST_STAGES};
 #[cfg(not(feature = "library"))]
 use cosmwasm_std::entry_point;
-use cosmwasm_std::{Order, StdError};
 use cosmwasm_std::{
     ensure, to_json_binary, Binary, Coin, Deps, DepsMut, Env, MessageInfo, StdResult, Timestamp,
     Uint128,
 };
+use cosmwasm_std::{Order, StdError};
 use cw2::set_contract_version;
 use cw_storage_plus::Bound;
 use cw_utils::{may_pay, maybe_addr, must_pay};
@@ -26,7 +30,7 @@ const CONTRACT_NAME: &str = "crates.io:sg-tiered-whitelist";
 const CONTRACT_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 // contract governance params
-pub const MAX_MEMBERS: u32 = 5000;
+pub const MAX_MEMBERS: u32 = 30000;
 pub const PRICE_PER_1000_MEMBERS: u128 = 100_000_000;
 pub const MIN_MINT_PRICE: u128 = 0;
 pub const MAX_PER_ADDRESS_LIMIT: u32 = 30;
@@ -506,7 +510,10 @@ pub fn query_stage(deps: Deps, stage_id: u32) -> StdResult<StageResponse> {
 
 pub fn query_stage_list(deps: Deps) -> StdResult<StagesResponse> {
     let config = CONFIG.load(deps.storage)?;
-    ensure! (!config.stages.is_empty(), StdError::generic_err("No stages found"));
+    ensure!(
+        !config.stages.is_empty(),
+        StdError::generic_err("No stages found")
+    );
     Ok(StagesResponse {
         stages: config.stages.clone(),
     })

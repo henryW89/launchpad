@@ -44,6 +44,19 @@
     {
       "type": "object",
       "required": [
+        "active_stage"
+      ],
+      "properties": {
+        "active_stage": {
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
         "members"
       ],
       "properties": {
@@ -106,6 +119,42 @@
       ],
       "properties": {
         "config": {
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "stage"
+      ],
+      "properties": {
+        "stage": {
+          "type": "object",
+          "required": [
+            "stage_id"
+          ],
+          "properties": {
+            "stage_id": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0.0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "stages"
+      ],
+      "properties": {
+        "stages": {
           "type": "object",
           "additionalProperties": false
         }

@@ -62,6 +62,7 @@
       "required": [
         "end_time",
         "mint_price",
+        "name",
         "per_address_limit",
         "start_time"
       ],
@@ -71,6 +72,9 @@
         },
         "mint_price": {
           "$ref": "#/definitions/Coin"
+        },
+        "name": {
+          "type": "string"
         },
         "per_address_limit": {
           "type": "integer",
